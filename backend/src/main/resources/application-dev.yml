@@ -1,0 +1,10 @@
+# Development database on Supabase. The values come from environment variables,
+# so no credentials are stored in Git.
+spring:
+  datasource:
+    url: ${NEXORA_DB_URL}
+    username: ${NEXORA_DB_USERNAME}
+    password: ${NEXORA_DB_PASSWORD}
+    hikari:
+      # The free Supabase plan has a small connection limit.
+      maximum-pool-size: 5
