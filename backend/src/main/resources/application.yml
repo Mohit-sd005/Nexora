@@ -1,6 +1,10 @@
 spring:
   application:
     name: nexora
+  flyway:
+    # Nexora's tables live in their own schema, apart from Supabase's.
+    default-schema: nexora
+    create-schemas: true
 
 server:
   port: 8080
