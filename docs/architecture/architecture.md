@@ -16,8 +16,15 @@ module hides its internals.
 | 4 | One proposal table and one approval table, for people and agents | One set of approval rules |
 | 5 | The Phase 2 agent is read-only, and basic run tracking moves to Phase 3 | Proposals need the approval module, and multi-agent runs need records for debugging |
 | 6 | The branch and commit convention below | Each section gets its own branch and review |
+| 7 | Supabase Auth signs people in, and Nexora decides what they may do | Nexora never stores passwords, and roles stay in its own database |
 
-Still open: the login provider, to be decided in the identity section.
+## Security rules
+
+1. Every token's signature, issuer, expiry and audience are checked before it is used.
+2. A valid sign-in proves who someone is. It does not give access to company data.
+3. Access to an organization needs a membership in Nexora's database.
+4. An organization ID or role sent by the browser or a model is never trusted.
+5. Reading data never changes it. `GET` requests create nothing.
 
 ## Versions
 

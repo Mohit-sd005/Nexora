@@ -27,6 +27,7 @@ environment variables first, and never commit their values:
 | `NEXORA_DB_URL` | `jdbc:postgresql://<host>:5432/postgres?sslmode=require` |
 | `NEXORA_DB_USERNAME` | The session pooler user |
 | `NEXORA_DB_PASSWORD` | The database password |
+| `NEXORA_AUTH_ISSUER` | `https://<project>.supabase.co/auth/v1` |
 
 ```powershell
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
@@ -35,6 +36,16 @@ environment variables first, and never commit their values:
 Flyway creates or updates the tables in the `nexora` schema at startup. When the
 application is running, <http://localhost:8080/actuator/health> shows `UP`. Press
 `Ctrl+C` to stop it.
+
+### Sign-in
+
+Supabase Auth signs people in. Every request except the health check needs its
+access token in an `Authorization: Bearer <token>` header.
+
+| Request | Result |
+| --- | --- |
+| `POST /api/me` | Registers the signed-in person in Nexora. Safe to repeat. |
+| `GET /api/me` | Returns their profile, or 404 if they are not registered. |
 
 On Linux or macOS, use `./mvnw` instead of `.\mvnw.cmd`.
 

@@ -8,3 +8,8 @@ spring:
     hikari:
       # The free Supabase plan has a small connection limit.
       maximum-pool-size: 5
+
+nexora:
+  auth:
+    # Supabase Auth address, such as https://<project>.supabase.co/auth/v1
+    issuer: ${NEXORA_AUTH_ISSUER}

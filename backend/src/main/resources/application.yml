@@ -5,6 +5,20 @@ spring:
     # Nexora's tables live in their own schema, apart from Supabase's.
     default-schema: nexora
     create-schemas: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the tables. Hibernate only checks that the entities match them.
+      ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Every token must be signed by this issuer, meant for this audience and not expired.
+          issuer-uri: ${nexora.auth.issuer}
+          jwk-set-uri: ${nexora.auth.issuer}/.well-known/jwks.json
+          jws-algorithms: ES256
+          audiences: authenticated
 
 server:
   port: 8080
